@@ -39,6 +39,7 @@
           mkdir -p $out
           tar xf target/universal/primes-server-akkahttp.tgz --directory $out
           makeWrapper $out/bin/primes-server-akkahttp $out/bin/nix-primes \
+            --prefix JAVA_OPTS " " "-XX:+UseCompactObjectHeaders" \
             --set JAVA_HOME ${jdkHeadless.home} \
             --set PATH ${pkgs.lib.makeBinPath [
               pkgs.gnused
